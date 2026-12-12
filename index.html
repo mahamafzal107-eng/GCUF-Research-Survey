@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCUF Research Survey</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f4fa;
+    color: #26334a;
+}
+
+header {
+    background: #243b64;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+header p {
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000012;
+}
+
+h2 {
+    color: #243b64;
+}
+
+button {
+    background: #243b64;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #375b91;
+}
+
+.progress {
+    background: #ddd;
+    height: 10px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.bar {
+    background: #3c83c7;
+    height: 10px;
+    width: 0%;
+    border-radius: 10px;
+}
+
+.option {
+    display: block;
+    background: #f1f4fa;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #e0e9f6;
+}
+
+.hidden {
+    display: none;
+}
+
+.question-number {
+    color: #55749c;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Academic Pressure, Social Expectations, and Career Anxiety Among GCUF Students</h1>
+<p>Government College University Faisalabad</p>
+<p>Department of Sociology | 7th Semester</p>
+<p>Researchers: Maham Afzal & Mubeen</p>
+</header>
+
+<div class="container" id="welcome">
+
+<h2>Welcome to Our Research Survey</h2>
+
+<p>
+Dear Student,
+<br><br>
+We are conducting this research to understand academic pressure,
+social expectations, and career anxiety among GCUF students.
+Your participation is voluntary. Your answers will be kept confidential.
+Please answer all questions honestly.
+</p>
+
+<p><b>Thank you for your participation!</b></p>
+
+<button onclick="startSurvey()">Start Survey</button>
+
+</div>
+
+<div class="container hidden" id="survey">
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<p id="progressText"></p>
+
+<p class="question-number" id="number"></p>
+
+<h2 id="question"></h2>
+
+<div id="options"></div>
+
+<button onclick="previousQuestion()" id="back">Back</button>
+<button onclick="nextQuestion()" id="next">Next</button>
+
+<button onclick="submitSurvey()" id="submit" class="hidden">
+Submit Survey
+</button>
+
+</div>
+
+<div class="container hidden" id="thanks">
+<h2>Thank You!</h2>
+<p>Your survey has been completed.</p>
+<p>Thank you for giving your valuable time.</p>
+</div>
+
+<footer>
+Government College University Faisalabad
+</footer>
+
+<script>
+
+const questions = [
+
+["How often do you feel pressure due to your academic responsibilities?",
+["Always","Often","Sometimes","Never"]],
+
+["What is the main cause of your academic stress?",
+["Exams and tests","Assignments","Heavy study workload","Teachers' expectations"]],
+
+["Do you feel that academic pressure affects your mental well-being?",
+["Strongly Agree","Agree","Disagree","Strongly Disagree"]],
+
+["How difficult is it for you to balance academic activities and personal life?",
+["Very difficult","Difficult","Easy","Very easy"]],
+
+["How much pressure do you feel to achieve high grades?",
+["Very high","High","Moderate","Low"]],
+
+["Does academic pressure affect your concentration during studies?",
+["Always","Often","Sometimes","Never"]],
+
+["How do you usually manage academic pressure?",
+["Time management","Talking to friends","Taking rest","Ignoring the problem"]],
+
+["How much do your parents expect you to achieve academic success?",
+["Very much","Much","A little","Not at all"]],
+
+["Do you feel pressure to fulfil your family's expectations?",
+["Strongly Agree","Agree","Disagree","Strongly Disagree"]],
+
+["Does society influence your educational and career decisions?",
+["Very much","Much","A little","Not at all"]],
+
+["How often do you compare your achievements with other students?",
+["Always","Often","Sometimes","Never"]],
+
+["Do your parents influence your career selection?",
+["Strongly","Moderately","Slightly","Not at all"]],
+
+["Have you ever chosen something because of family or social pressure?",
+["Yes, many times","Sometimes","Rarely","Never"]],
+
+["How do social expectations affect your personal decisions?",
+["Very negatively","Negatively","Slightly","No effect"]],
+
+["How worried are you about your future career?",
+["Very worried","Worried","Slightly worried","Not worried"]],
+
+["What is your biggest concern about your future career?",
+["Unemployment","Low salary","Lack of opportunities","Career uncertainty"]],
+
+["How confident are you about getting a job after graduation?",
+["Very confident","Confident","Less confident","Not confident"]],
+
+["How often do you feel anxious when thinking about your future career?",
+["Always","Often","Sometimes","Never"]],
+
+["Do you feel confused while choosing your future career?",
+["Always","Often","Sometimes","Never"]],
+
+["Does the fear of unemployment create stress for you?",
+["Very much","Much","A little","Not at all"]],
+
+["Do you think your current education will help you achieve your career goals?",
+["Strongly Agree","Agree","Disagree","Strongly Disagree"]],
+
+["Does academic pressure increase your worries about your future career?",
+["Strongly Agree","Agree","Disagree","Strongly Disagree"]],
+
+["Do family and social expectations increase your career anxiety?",
+["Very much","Much","A little","Not at all"]],
+
+["Do you think career counselling can help students reduce career anxiety?",
+["Very helpful","Helpful","Slightly helpful","Not helpful"]],
+
+["What support would help you most in reducing academic and career stress?",
+["Family support","University counselling","Career guidance","Financial support"]]
+
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill("");
+
+function startSurvey() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("survey").classList.remove("hidden");
+    showQuestion();
+}
+
+function showQuestion() {
+
+    document.getElementById("number").innerText =
+    "Question " + (current + 1) + " of " + questions.length;
+
+    document.getElementById("question").innerText =
+    questions[current][0];
+
+    document.getElementById("progressText").innerText =
+    Math.round((current + 1) / questions.length * 100) + "% Completed";
+
+    document.getElementById("bar").style.width =
+    ((current + 1) / questions.length * 100) + "%";
+
+    let html = "";
+
+    questions[current][1].forEach((option, index) => {
+
+        html += `
+        <label class="option">
+        <input type="radio" name="answer"
+        value="${option}"
+        ${answers[current] === option ? "checked" : ""}>
+        ${option}
+        </label>`;
+
+    });
+
+    document.getElementById("options").innerHTML = html;
+
+    document.getElementById("back").style.display =
+    current === 0 ? "none" : "inline-block";
+
+    document.getElementById("next").classList.toggle(
+    "hidden", current === questions.length - 1);
+
+    document.getElementById("submit").classList.toggle(
+    "hidden", current !== questions.length - 1);
+}
+
+function saveAnswer() {
+    let selected = document.querySelector(
+    'input[name="answer"]:checked');
+
+    if (!selected) {
+        alert("Please select an answer.");
+        return false;
+    }
+
+    answers[current] = selected.value;
+    return true;
+}
+
+function nextQuestion() {
+    if (!saveAnswer()) return;
+    current++;
+    showQuestion();
+}
+
+function previousQuestion() {
+    current--;
+    showQuestion();
+}
+
+function submitSurvey() {
+
+    if (!saveAnswer()) return;
+
+    if (answers.some(answer => answer === "")) {
+        alert("Please answer all questions.");
+        return;
+    }
+
+    let oldResponses = JSON.parse(
+    localStorage.getItem("GCUF_Survey_Responses") || "[]");
+
+    oldResponses.push({
+        date: new Date().toISOString(),
+        answers: answers
+    });
+
+    localStorage.setItem(
+    "GCUF_Survey_Responses",
+    JSON.stringify(oldResponses));
+
+    document.getElementById("survey").classList.add("hidden");
+    document.getElementById("thanks").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
